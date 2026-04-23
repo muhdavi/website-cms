@@ -30,5 +30,7 @@ Route::prefix('admin')->group(function () {
     //Tags
     Route::apiResource('/tags', App\Http\Controllers\Api\Admin\TagController::class);
 
+    //Category
+    Route::apiResource('/categories', App\Http\Controllers\Api\Admin\CategoryController::class);
 
 });

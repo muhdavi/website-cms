@@ -12,7 +12,7 @@ class Slider extends Model
     public function image(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => asset('storage/sliders/' . $value),
+            get: fn ($value) => asset('storage/sliders/'.$value),
         );
     }
 }

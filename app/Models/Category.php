@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Category extends Model
 {
     protected $fillable = [
-        'name', 'slug', 'image'
+        'name', 'slug', 'image',
     ];
 
     public function posts()
@@ -19,8 +19,7 @@ class Category extends Model
     public function image(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => asset('storage/categories/' . $value),
+            get: fn ($value) => asset('storage/categories/'.$value),
         );
     }
-
 }

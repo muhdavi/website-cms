@@ -2,12 +2,12 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CategoryResource extends JsonResource
 {
     public $status;
+
     public $message;
 
     public function __construct($status, $message, $resource)
@@ -16,6 +16,7 @@ class CategoryResource extends JsonResource
         $this->status = $status;
         $this->message = $message;
     }
+
     /**
      * Transform the resource into an array.
      *
@@ -26,7 +27,7 @@ class CategoryResource extends JsonResource
         return [
             'status' => $this->status,
             'message' => $this->message,
-            'data' => $this->resource
+            'data' => $this->resource,
         ];
     }
 }

@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'category_id', 'user_id', 'content', 'image', 'description'
+        'title', 'slug', 'category_id', 'user_id', 'content', 'image', 'description',
     ];
 
     public function category()
@@ -34,21 +35,21 @@ class Post extends Model
     public function image(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => asset('storage/posts/' . $value),
+            get: fn ($value) => asset('storage/posts/'.$value),
         );
     }
 
     public function createAt(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => \Carbon\Carbon::locale('id')->parse($value)->translatedFormat('l, d F Y'),
+            get: fn ($value) => Carbon::locale('id')->parse($value)->translatedFormat('l, d F Y'),
         );
     }
 
     public function updateAt(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => \Carbon\Carbon::locale('id')->parse($value)->translatedFormat('l, d F Y'),
+            get: fn ($value) => Carbon::locale('id')->parse($value)->translatedFormat('l, d F Y'),
         );
     }
 }

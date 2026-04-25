@@ -33,27 +33,70 @@ Route::prefix('admin')->group(function () {
         // logout
         Route::post('/logout', [LoginController::class, 'logout']);
 
+        // Tags
+        Route::apiResource('/tags', TagController::class);
+
+        // Category
+        Route::apiResource('/categories', CategoryController::class);
+
+        // Posts
+        Route::apiResource('/posts', PostController::class);
+
+        // Menus
+        Route::apiResource('/menus', MenuController::class);
+
+        // Sliders
+        Route::apiResource('/sliders', SliderController::class);
+
+        // Users
+        Route::apiResource('/users', UserController::class);
+
+        // dashboard
+        Route::get('/dashboard', [DashboardController::class, 'index']);
+
     });
 
-    // Tags
-    Route::apiResource('/tags', TagController::class);
+});
 
-    // Category
-    Route::apiResource('/categories', CategoryController::class);
+//group route with prefix "web"
+Route::prefix('web')->group(function () {
 
-    // Posts
-    Route::apiResource('/posts', PostController::class);
+    //index tags
+    Route::get('/tags', [App\Http\Controllers\Api\Web\TagController::class, 'index']);
 
-    // Menus
-    Route::apiResource('/menus', MenuController::class);
+    //show tag
+    Route::get('/tags/{slug}', [App\Http\Controllers\Api\Web\TagController::class, 'show']);
 
-    // Sliders
-    Route::apiResource('/sliders', SliderController::class);
+    //index categories
+    Route::get('/categories', [App\Http\Controllers\Api\Web\CategoryController::class, 'index']);
 
-    // Users
-    Route::apiResource('/users', UserController::class);
+    //show category
+    Route::get('/categories/{slug}', [App\Http\Controllers\Api\Web\CategoryController::class, 'show']);
 
-    // dashboard
-    Route::get('/dashboard', [DashboardController::class, 'index']);
+    //categories sidebar
+    Route::get('/categorySidebar', [App\Http\Controllers\Api\Web\CategoryController::class, 'categorySidebar']);
+
+    //index posts
+    Route::get('/posts', [App\Http\Controllers\Api\Web\PostController::class, 'index']);
+
+    //show posts
+    Route::get('/posts/{slug}', [App\Http\Controllers\Api\Web\PostController::class, 'show']);
+
+    //posts homepage
+    Route::get('/postHomepage', [App\Http\Controllers\Api\Web\PostController::class, 'postHomepage']);
+
+    //store comment
+    Route::post('/posts/storeComment', [App\Http\Controllers\Api\Web\PostController::class, 'storeComment']);
+
+    //store image
+    Route::post('/posts/storeImage', [App\Http\Controllers\Api\Web\PostController::class, 'storeImagePost']);
+
+    //index menus
+    Route::get('/menus', [App\Http\Controllers\Api\Web\MenuController::class, 'index']);
+
+    //index sliders
+    Route::get('/sliders', [App\Http\Controllers\Api\Web\SliderController::class, 'index']);
+
 
 });
+

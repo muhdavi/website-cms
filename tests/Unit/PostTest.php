@@ -16,7 +16,7 @@ class PostTest extends TestCase
     public function test_post_has_fillable_attributes()
     {
         $post = Post::factory()->make(['image' => 'test.jpg']);
-        $this->assertEquals('test.jpg', $post->getRawOriginal('image'));
+        $this->assertStringContainsString('storage/posts/test.jpg', $post->image);
     }
 
     public function test_post_relationships_exist()

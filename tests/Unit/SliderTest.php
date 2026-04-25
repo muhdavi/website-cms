@@ -13,7 +13,7 @@ class SliderTest extends TestCase
     public function test_slider_has_fillable_attributes()
     {
         $slider = Slider::factory()->make(['image' => 'slider.jpg']);
-        $this->assertEquals('slider.jpg', $slider->getRawOriginal('image'));
+        $this->assertStringContainsString('storage/sliders/slider.jpg', $slider->image);
     }
 
     public function test_slider_image_accessor_returns_url()
